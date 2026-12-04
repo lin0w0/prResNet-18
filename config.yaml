@@ -1,0 +1,21 @@
+# 同济默认使用项目内的数据。其他掌纹目录使用 folder 并填写 root。
+dataset:
+  name: tongji
+  root: null
+  cache_mib: 640          # 训练和验证共用的像素内存预算，0 表示关闭
+
+training:
+  epochs: 500
+  batch_size: 4
+  learning_rate: 5.0e-5
+  lr_decay_every: 100      # 每隔多少轮调整学习率
+  lr_decay_factor: 0.1     # 学习率乘以该系数
+  pretrained: true        # 从 ImageNet 权重初始化
+  seed: 9527
+
+output:
+  root: checkpoints/runs  # 相对路径以本配置文件所在目录为准
+  save_every: 10          # 每隔多少轮检查一次周期归档，仅达标时写入
+  compact_archives: true  # 在支持的 Windows 文件系统上无损压缩归档
+  min_val_acc: 90.0       # 最佳、周期及最终权重的门槛；续训断点每轮更新
+  keep_archives: 3        # 每个实验目录保留最近几份达标的周期归档

@@ -1,0 +1,14 @@
+# 运行环境
+.vscode/
+prResNet/
+
+# 数据集
+/data
+/train.txt
+/test.txt
+
+# 训练输出
+__pycache__/
+*.pyc
+/runs/
+/checkpoints/
